@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-font="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>家長講座出席印花獎勵計劃</title>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- QRCode.js 產生個人專屬 QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- HTML5-QRCode 管理員鏡頭掃描 -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       1. 設計系統變數 (CSS Variables) - 支援淺色、深色、護眼模式與字體縮放
+       ========================================================================== */
+    :root {
+      --bg-outer: #e2e8f0;
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --accent-primary: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-text: #1e40af;
+      --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+      --hero-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.15);
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #020617;
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-subtle: #334155;
+      --bg-glass: rgba(30, 41, 59, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #334155;
+      --accent-primary: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.2);
+      --accent-text: #93c5fd;
+      --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="warm"] {
+      --bg-outer: #e7e2d8;
+      --bg-app: #f7f4eb;
+      --bg-card: #fffdf7;
+      --bg-card-subtle: #efeae0;
+      --bg-glass: rgba(255, 253, 247, 0.88);
+      --text-primary: #292524;
+      --text-secondary: #57534e;
+      --text-muted: #a8a29e;
+      --border-color: #e7e0d2;
+      --accent-primary: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-text: #115e59;
+      --hero-gradient: linear-gradient(135deg, #115e59 0%, #0d9488 60%, #14b8a6 100%);
+      --shadow-sm: 0 2px 8px rgba(41, 37, 36, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(41, 37, 36, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(41, 37, 36, 0.14);
+    }
+
+    /* 字體大小控制 */
+    html[data-font="small"] { font-size: 14px; }
+    html[data-font="medium"] { font-size: 16px; }
+    html[data-font="large"] { font-size: 18px; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. App 容器框架 (手機全螢幕 / 桌機置中精緻框架)
+       ========================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      transition: background-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .app-shell {
+        min-height: 840px;
+        height: 90vh;
+        max-height: 920px;
+        border-radius: 32px;
+        border: 1px solid var(--border-color);
+      }
+    }
+
+    /* 隱藏卷軸但保留捲動功能 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==========================================================================
+       3. 通用元件樣式與微交互動畫
+       ========================================================================== */
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--spring-ease), box-shadow 0.25s ease, background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card-interactive:active {
+      transform: scale(0.975);
+    }
+
+    .btn-press {
+      transition: transform 0.2s var(--bounce-ease), background-color 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-press:active {
+      transform: scale(0.95);
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: var(--bg-card-subtle);
+      color: var(--text-primary);
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .input-field:focus {
+      background-color: var(--bg-card);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    /* 頁面切換動畫 */
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .view-section.active {
+      display: block;
+      animation: viewEnter 0.4s var(--spring-ease) forwards;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 卡片交錯進場動畫 (Stagger) */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: staggerFadeUp 0.45s var(--spring-ease) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 印花數字彈跳動畫 */
+    @keyframes stampPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.25) rotate(-4deg); }
+      70% { transform: scale(0.95) rotate(2deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    .stamp-animate {
+      animation: stampPop 0.6s var(--bounce-ease);
+    }
+
+    /* 骨架屏 Loading Shimmer */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-card-subtle) 25%, var(--border-color) 50%, var(--bg-card-subtle) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 12px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* 玻璃擬態底部導覽列 */
+    .bottom-nav {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Modal / 抽屜滑出動畫 */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-height: 88%;
+      background-color: var(--bg-card);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 1.5rem;
+      transform: translateY(100%);
+      transition: transform 0.38s var(--spring-ease);
+      overflow-y: auto;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    /* 置中對話框變體 */
+    .modal-backdrop.center-dialog {
+      align-items: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.center-dialog .modal-sheet {
+      border-radius: 24px;
+      transform: scale(0.92) translateY(10px);
+      opacity: 0;
+      transition: transform 0.3s var(--bounce-ease), opacity 0.25s ease;
+    }
+    .modal-backdrop.center-dialog.open .modal-sheet {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Toggle 開關 */
+    .toggle-switch {
+      width: 48px;
+      height: 28px;
+      background-color: var(--bg-card-subtle);
+      border-radius: 999px;
+      position: relative;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+    }
+    .toggle-switch.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+    .toggle-knob {
+      width: 22px;
+      height: 22px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s var(--bounce-ease);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .toggle-switch.active .toggle-knob {
+      transform: translateX(20px);
+    }
+
+    /* QR Code 白色底框確保深色模式下仍可高對比掃描 */
+    .qr-wrapper {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+    <!-- 頂部狀態與模式提示列 (僅在 Demo 模式或需要快速設定 API 時顯示) -->
+    <div id="modeBanner" class="px-4 py-1.5 text-xs font-medium flex items-center justify-between border-b" style="background-color: var(--accent-soft); color: var(--accent-text); border-color: var(--border-color);">
+      <span class="flex items-center gap-1.5">
+        <i class="ph-fill ph-sparkle"></i>
+        <span id="modeBannerText">離線展示模式 (Demo Data)</span>
+      </span>
+      <button onclick="openApiConfigModal()" class="underline font-semibold hover:opacity-80">連接試算表</button>
+    </div>
+
+    <!-- 全域 Toast 提示訊息 -->
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-[420px] pointer-events-none"></div>
+
+    <!-- ========================================================================
+         畫面 A：登入界面 (Login View)
+         ======================================================================== -->
+    <div id="loginView" class="flex-1 flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
+      <div class="mt-6">
+        <!-- 學校徽章與標題 -->
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg mb-5" style="background: var(--hero-gradient);">
+          <i class="ph-fill ph-graduation-cap"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight mb-1.5">家長講座出席印花獎勵計劃</h1>
+        <p class="text-sm" style="color: var(--text-secondary);">參與親子教育講座，累積電子印花換領豐富獎品</p>
+      </div>
+
+      <!-- 登入表單卡片 -->
+      <div class="card-surface p-6 my-6">
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">用戶名稱</label>
+            <div class="relative">
+              <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style="color: var(--text-muted);"></i>
+              <input type="text" id="loginUsername" class="input-field pl-10" placeholder="請輸入家長用戶名稱" required autocomplete="username" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">密碼</label>
+            <div class="relative">
+              <i class="ph ph-lock-key absolute left-3.5 top-1/2 -translate-y-1/2 text-lg" style="color: var(--text-muted);"></i>
+              <input type="password" id="loginPassword" class="input-field pl-10 pr-10" placeholder="請輸入登入密碼" required autocomplete="current-password" />
+              <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-lg" style="color: var(--text-muted);">
+                <i class="ph ph-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 忘記帳號密碼按鈕 -->
+          <div class="flex items-center justify-between text-xs pt-1">
+            <button type="button" onclick="openRecoveryModal('username')" class="font-medium hover:underline" style="color: var(--accent-primary);">忘記用戶名稱？</button>
+            <button type="button" onclick="openRecoveryModal('password')" class="font-medium hover:underline" style="color: var(--accent-primary);">忘記密碼？</button>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-2xl text-white font-semibold text-base shadow-md btn-press flex items-center justify-center gap-2 mt-2" style="background: var(--accent-primary);">
+            <span>登入系統</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- 快速測試提示區 (方便演示) -->
+        <div class="mt-5 pt-4 border-t text-xs" style="border-color: var(--border-color); color: var(--text-secondary);">
+          <p class="font-semibold mb-2">快速體驗帳號（點擊自動填入）：</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="fillDemoAccount('parent01', '123456')" class="p-2 rounded-xl text-left border btn-press" style="background-color: var(--bg-card-subtle); border-color: var(--border-color);">
+              <div class="font-bold" style="color: var(--text-primary);">陳大文家長</div>
+              <div class="text-[11px] opacity-75">parent01 / 123456</div>
+            </button>
+            <button type="button" onclick="fillDemoAccount('admin', 'admin01')" class="p-2 rounded-xl text-left border btn-press" style="background-color: var(--bg-card-subtle); border-color: var(--border-color);">
+              <div class="font-bold text-amber-600">學校管理員</div>
+              <div class="text-[11px] opacity-75">admin / admin01</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs pb-2" style="color: var(--text-muted);">
+        © 2026 家校合作會 · 智慧校園印花系統
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         畫面 B：一般家長主介面 (Parent App Container)
+         ======================================================================== -->
+    <div id="parentMainContainer" class="hidden flex-1 flex flex-col overflow-hidden">
+      <!-- 頂部 App Header -->
+      <header class="px-5 pt-5 pb-3 flex items-center justify-between shrink-0">
+        <div>
+          <p class="text-xs font-medium" style="color: var(--text-secondary);" id="headerGreeting">歡迎回來，</p>
+          <h2 class="text-xl font-bold tracking-tight" id="headerParentName">家長</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- 快速主題切換按鈕 -->
+          <button onclick="cycleTheme()" class="w-10 h-10 rounded-full flex items-center justify-center border btn-press" style="background-color: var(--bg-card); border-color: var(--border-color);" title="切換外觀主題">
+            <i class="ph-fill ph-moon-stars text-lg" id="themeIcon"></i>
+          </button>
+          <!-- 重新整理同步按鈕 -->
+          <button onclick="refreshAllData(true)" class="w-10 h-10 rounded-full flex items-center justify-center border btn-press" style="background-color: var(--bg-card); border-color: var(--border-color);" title="同步最新資料">
+            <i class="ph-bold ph-arrows-clockwise text-lg" id="refreshIcon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- 主內容滾動區 -->
+      <main class="flex-1 overflow-y-auto no-scrollbar px-5 pb-24">
+        
+        <!-- 1. 主頁 (Home View) -->
+        <section id="view-home" class="view-section active space-y-5">
+          <!-- 印花數目主視覺卡片 -->
+          <div class="rounded-3xl p-6 text-white shadow-lg relative overflow-hidden" style="background: var(--hero-gradient);">
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl"></div>
+            <div class="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-amber-400/20 blur-lg"></div>
+            
+            <div class="flex items-start justify-between relative z-10">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-3">
+                  <i class="ph-fill ph-seal-check text-amber-300"></i> 有效電子印花
+                </span>
+                <div class="flex items-baseline gap-2">
+                  <span id="homeStampCount" class="text-5xl font-extrabold tracking-tight">0</span>
+                  <span class="text-base font-medium opacity-90">個印花</span>
+                </div>
+                <p class="text-xs opacity-80 mt-2">每完整出席一場家長講座可獲 1 個印花</p>
+              </div>
+              <button onclick="openRewardsModal()" class="px-3.5 py-2 rounded-2xl bg-white text-blue-900 font-bold text-xs shadow-md btn-press flex items-center gap-1.5">
+                <i class="ph-fill ph-gift text-amber-500 text-base"></i>
+                <span>獎勵預覽</span>
+              </button>
+            </div>
+
+            <!-- 印花集點視覺進度條 (每 5 個一階段) -->
+            <div class="mt-5 pt-4 border-t border-white/15 relative z-10">
+              <div class="flex justify-between text-xs mb-2 opacity-90">
+                <span>距離下一個獎品門檻</span>
+                <span id="stampProgressText">0 / 5 印花</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2" id="stampVisualSlots">
+                <!-- 由 JS 動態生成 5 個印花圓章槽位 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 快捷功能列 -->
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="switchParentTab('talks')" class="card-surface p-4 flex items-center gap-3 text-left card-interactive">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background-color: var(--accent-soft); color: var(--accent-primary);">
+                <i class="ph-fill ph-calendar-plus"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">瀏覽講座</div>
+                <div class="text-xs" style="color: var(--text-secondary);">報名賺取印花</div>
+              </div>
+            </button>
+            <button onclick="switchParentTab('profile')" class="card-surface p-4 flex items-center gap-3 text-left card-interactive">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0 bg-amber-500/15 text-amber-600">
+                <i class="ph-fill ph-qr-code"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">出示 QR 碼</div>
+                <div class="text-xs" style="color: var(--text-secondary);">現場兌換獎品</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- 已登記的講座列表 -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base flex items-center gap-2">
+                <i class="ph-fill ph-bookmark-simple" style="color: var(--accent-primary);"></i>
+                <span>我的已登記講座</span>
+              </h3>
+              <span id="homeRegisteredCount" class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">0 場</span>
+            </div>
+            <div id="homeRegisteredList" class="space-y-3">
+              <!-- 由 JS 渲染 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 講座頁面 (Talks View) -->
+        <section id="view-talks" class="view-section space-y-5">
+          <!-- 分類篩選膠囊 -->
+          <div class="flex gap-2 p-1 rounded-2xl border" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <button onclick="filterTalks('all')" id="filter-all" class="flex-1 py-2 rounded-xl text-xs font-bold transition-all text-white" style="background-color: var(--accent-primary);">全部講座</button>
+            <button onclick="filterTalks('unregistered')" id="filter-unregistered" class="flex-1 py-2 rounded-xl text-xs font-bold transition-all" style="color: var(--text-secondary);">未登記</button>
+            <button onclick="filterTalks('registered')" id="filter-registered" class="flex-1 py-2 rounded-xl text-xs font-bold transition-all" style="color: var(--text-secondary);">已登記</button>
+          </div>
+
+          <!-- 講座清單容器 -->
+          <div id="talksListContainer" class="space-y-3.5">
+            <!-- 由 JS 動態渲染 -->
+          </div>
+        </section>
+
+        <!-- 3. 個人檔案頁面 (Profile View) -->
+        <section id="view-profile" class="view-section space-y-5">
+          <!-- 家長基本資料與 QR Code 卡片 -->
+          <div class="card-surface p-6 text-center relative overflow-hidden">
+            <div class="w-16 h-16 rounded-full mx-auto mb-3 flex items-center justify-center text-2xl font-bold text-white shadow-md" style="background: var(--hero-gradient);" id="profileAvatar">
+              家
+            </div>
+            <h3 class="text-xl font-bold" id="profileName">陳大文家長</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-secondary);" id="profileMeta">ID: P1001 · 用戶名稱: parent01</p>
+
+            <!-- 印花數目徽章 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mt-3 font-bold text-sm" style="background-color: var(--accent-soft); color: var(--accent-text);">
+              <i class="ph-fill ph-seal-check text-amber-500 text-lg"></i>
+              <span>目前擁有 <span id="profileStampCount" class="text-base">0</span> 個印花</span>
+            </div>
+
+            <!-- 個人專屬 QR Code 區塊 -->
+            <div class="my-6 flex flex-col items-center">
+              <div class="qr-wrapper">
+                <div id="parentQrCode"></div>
+              </div>
+              <p class="text-xs mt-3 max-w-[260px] leading-relaxed" style="color: var(--text-secondary);">
+                請於兌換獎品或活動簽到時向學校職員出示此專屬 QR Code，掃描後即可查詢印花數及進行獎品扣點。
+              </p>
+            </div>
+          </div>
+
+          <!-- 功能選單卡片 -->
+          <div class="card-surface overflow-hidden divide-y" style="border-color: var(--border-color);">
+            <button onclick="openSettingsModal()" class="w-full p-4 flex items-center justify-between hover:opacity-80 transition-opacity text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background-color: var(--accent-soft); color: var(--accent-primary);">
+                  <i class="ph-fill ph-gear"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-sm">系統與帳號設定</div>
+                  <div class="text-xs" style="color: var(--text-secondary);">字體大小、通知開關、外觀主題、更改密碼</div>
+                </div>
+              </div>
+              <i class="ph-bold ph-caret-right" style="color: var(--text-muted);"></i>
+            </button>
+
+            <button onclick="openRewardsModal()" class="w-full p-4 flex items-center justify-between hover:opacity-80 transition-opacity text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-amber-500/15 text-amber-600">
+                  <i class="ph-fill ph-gift"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-sm">獎品兌換目錄</div>
+                  <div class="text-xs" style="color: var(--text-secondary);">查看可換領文具、書券與學校紀念品</div>
+                </div>
+              </div>
+              <i class="ph-bold ph-caret-right" style="color: var(--text-muted);"></i>
+            </button>
+
+            <button onclick="handleLogout()" class="w-full p-4 flex items-center justify-between hover:opacity-80 transition-opacity text-left text-rose-500">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-rose-500/10">
+                  <i class="ph-bold ph-sign-out"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-sm">登出帳號</div>
+                  <div class="text-xs opacity-80">安全退出目前家長帳號</div>
+                </div>
+              </div>
+              <i class="ph-bold ph-caret-right opacity-60"></i>
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- 下方固定導覽列 (Bottom Navigation Bar) -->
+      <nav class="bottom-nav px-6 py-2.5 flex items-center justify-around shrink-0 z-30">
+        <button onclick="switchParentTab('home')" id="nav-home" class="flex flex-col items-center gap-1 py-1 px-4 rounded-2xl transition-all" style="color: var(--accent-primary);">
+          <i class="ph-fill ph-house text-2xl"></i>
+          <span class="text-[11px] font-bold">主頁</span>
+        </button>
+        <button onclick="switchParentTab('talks')" id="nav-talks" class="flex flex-col items-center gap-1 py-1 px-4 rounded-2xl transition-all" style="color: var(--text-muted);">
+          <i class="ph ph-presentation-chart text-2xl"></i>
+          <span class="text-[11px] font-medium">講座</span>
+        </button>
+        <button onclick="switchParentTab('profile')" id="nav-profile" class="flex flex-col items-center gap-1 py-1 px-4 rounded-2xl transition-all" style="color: var(--text-muted);">
+          <i class="ph ph-user-circle text-2xl"></i>
+          <span class="text-[11px] font-medium">個人檔案</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ========================================================================
+         畫面 C：管理員模式主介面 (Admin Mode - admin / admin01)
+         ======================================================================== -->
+    <div id="adminMainContainer" class="hidden flex-1 flex flex-col overflow-hidden">
+      <header class="px-5 pt-5 pb-3 flex items-center justify-between border-b shrink-0" style="border-color: var(--border-color); background-color: var(--bg-card);">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shadow-sm">
+            <i class="ph-fill ph-shield-check"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold">管理員控制台</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">講座點名發印 · 掃描兌換獎品</p>
+          </div>
+        </div>
+        <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-500 btn-press flex items-center gap-1">
+          <i class="ph-bold ph-sign-out"></i> 登出
+        </button>
+      </header>
+
+      <!-- 管理員功能分頁切換 -->
+      <div class="px-5 pt-3 pb-2 shrink-0">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl border" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <button onclick="switchAdminTab('redeem')" id="admin-tab-redeem" class="py-2 rounded-xl text-xs font-bold text-white transition-all" style="background-color: var(--accent-primary);">掃描兌換</button>
+          <button onclick="switchAdminTab('attendance')" id="admin-tab-attendance" class="py-2 rounded-xl text-xs font-bold transition-all" style="color: var(--text-secondary);">講座發印</button>
+          <button onclick="switchAdminTab('manage')" id="admin-tab-manage" class="py-2 rounded-xl text-xs font-bold transition-all" style="color: var(--text-secondary);">新增資料</button>
+        </div>
+      </div>
+
+      <main class="flex-1 overflow-y-auto no-scrollbar px-5 py-3 space-y-4">
+        
+        <!-- Admin 分頁 1：QR Code 掃描與兌換獎品 -->
+        <section id="admin-view-redeem" class="view-section active space-y-4">
+          <div class="card-surface p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm flex items-center gap-1.5">
+                <i class="ph-fill ph-qr-code text-lg" style="color: var(--accent-primary);"></i>
+                <span>掃描或輸入家長 ID</span>
+              </h3>
+              <button type="button" id="toggleScannerBtn" onclick="toggleQrScanner()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white btn-press flex items-center gap-1" style="background-color: var(--accent-primary);">
+                <i class="ph-bold ph-camera"></i> <span id="scannerBtnText">開啟鏡頭掃描</span>
+              </button>
+            </div>
+
+            <!-- 相機掃描預覽區 -->
+            <div id="qrReaderWrapper" class="hidden rounded-2xl overflow-hidden border bg-black" style="border-color: var(--border-color);">
+              <div id="qr-reader" style="width: 100%;"></div>
+            </div>
+
+            <!-- 手動輸入或快速選擇家長 -->
+            <div class="flex gap-2">
+              <input type="text" id="adminSearchParentId" class="input-field" placeholder="輸入家長 ID (如 P1001) 或掃描 QR" />
+              <button onclick="lookupParentById()" class="px-4 rounded-xl text-white font-bold text-sm shrink-0 btn-press" style="background-color: var(--accent-primary);">查詢</button>
+            </div>
+
+            <!-- 快速點選測試家長 -->
+            <div class="flex flex-wrap gap-1.5 items-center text-xs">
+              <span style="color: var(--text-muted);">快速測試：</span>
+              <button onclick="quickSelectAdminParent('P1001')" class="px-2.5 py-1 rounded-lg border font-medium" style="background-color: var(--bg-card-subtle); border-color: var(--border-color);">P1001 陳大文</button>
+              <button onclick="quickSelectAdminParent('P1002')" class="px-2.5 py-1 rounded-lg border font-medium" style="background-color: var(--bg-card-subtle); border-color: var(--border-color);">P1002 李美玲</button>
+            </div>
+          </div>
+
+          <!-- 查詢結果與兌換獎品操作卡 -->
+          <div id="adminParentResultCard" class="hidden card-surface p-5 space-y-4 border-2" style="border-color: var(--accent-primary);">
+            <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-color);">
+              <div>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent-text);" id="adminFoundId">P1001</span>
+                <h4 class="text-lg font-bold mt-1" id="adminFoundName">陳大文家長</h4>
+                <p class="text-xs" style="color: var(--text-secondary);" id="adminFoundEmail">parent01@school.edu.hk</p>
+              </div>
+              <div class="text-right">
+                <div class="text-xs" style="color: var(--text-secondary);">目前持有印花</div>
+                <div class="text-3xl font-extrabold text-amber-500" id="adminFoundStamps">0</div>
+              </div>
+            </div>
+
+            <form onsubmit="handleAdminRedeem(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">選擇兌換獎品（或自訂項目）</label>
+                <select id="adminRewardSelect" onchange="onAdminRewardPresetChange()" class="input-field">
+                  <option value="">-- 請選擇預設獎品 --</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div class="col-span-2">
+                  <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">獎品名稱</label>
+                  <input type="text" id="adminRedeemTitle" class="input-field" placeholder="例如：文具禮券" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">扣除印花</label>
+                  <input type="number" id="adminRedeemCost" class="input-field" min="1" value="3" required />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md btn-press flex items-center justify-center gap-1.5">
+                <i class="ph-bold ph-check-circle"></i>
+                <span>確認兌換並扣除印花</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Admin 分頁 2：講座出席與發放印花 -->
+        <section id="admin-view-attendance" class="view-section space-y-4">
+          <div class="card-surface p-4 space-y-3">
+            <label class="block text-xs font-bold" style="color: var(--text-secondary);">選擇要點名發放印花的講座</label>
+            <select id="adminTalkSelect" onchange="renderAdminAttendanceList()" class="input-field"></select>
+          </div>
+
+          <div id="adminAttendanceList" class="space-y-2.5">
+            <!-- 動態渲染該講座報名家長清單 -->
+          </div>
+        </section>
+
+        <!-- Admin 分頁 3：新增講座與獎品 -->
+        <section id="admin-view-manage" class="view-section space-y-4">
+          <!-- 新增講座表單 -->
+          <div class="card-surface p-4 space-y-3">
+            <h3 class="font-bold text-sm flex items-center gap-1.5">
+              <i class="ph-fill ph-calendar-plus" style="color: var(--accent-primary);"></i>
+              <span>發布新家長講座</span>
+            </h3>
+            <form onsubmit="handleAdminAddTalk(event)" class="space-y-3">
+              <input type="text" id="newTalkTitle" class="input-field" placeholder="講座名稱（例如：正向管教工作坊）" required />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="newTalkDatetime" class="input-field" placeholder="時間 (2026-12-20 14:30)" required />
+                <input type="text" id="newTalkLocation" class="input-field" placeholder="地點 (學校禮堂)" required />
+              </div>
+              <textarea id="newTalkNotice" rows="2" class="input-field" placeholder="通告內容與講座簡介..." required></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl text-white font-bold text-sm btn-press" style="background-color: var(--accent-primary);">新增講座</button>
+            </form>
+          </div>
+
+          <!-- 新增獎品表單 -->
+          <div class="card-surface p-4 space-y-3">
+            <h3 class="font-bold text-sm flex items-center gap-1.5">
+              <i class="ph-fill ph-gift text-amber-500"></i>
+              <span>新增兌換獎品</span>
+            </h3>
+            <form onsubmit="handleAdminAddReward(event)" class="space-y-3">
+              <input type="text" id="newRewardTitle" class="input-field" placeholder="獎品名稱（例如：$50 書店禮券）" required />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="number" id="newRewardCost" class="input-field" min="1" placeholder="所需印花數 (如 3)" required />
+                <input type="number" id="newRewardStock" class="input-field" min="1" placeholder="庫存數量 (如 20)" required />
+              </div>
+              <input type="text" id="newRewardDesc" class="input-field" placeholder="獎品簡短說明" required />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm btn-press">新增獎品</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ========================================================================
+         彈出視窗與抽屜 (Modals & Bottom Sheets)
+         ======================================================================== -->
+
+    <!-- 1. 講座詳情與報名抽屜 (Talk Detail Drawer) -->
+    <div id="talkDetailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'talkDetailModal')">
+      <div class="modal-sheet space-y-4">
+        <div class="w-12 h-1.5 rounded-full mx-auto opacity-30" style="background-color: var(--text-muted);"></div>
+        
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="modalTalkStatusBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2">開放報名</span>
+            <h3 id="modalTalkTitle" class="text-xl font-bold leading-snug">講座標題</h3>
+          </div>
+          <div class="px-3 py-2 rounded-2xl text-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent-text);">
+            <div class="text-lg font-extrabold">+<span id="modalTalkReward">1</span></div>
+            <div class="text-[10px] font-bold">出席印花</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 p-3.5 rounded-2xl text-sm" style="background-color: var(--bg-card-subtle);">
+          <div class="flex items-center gap-2.5">
+            <i class="ph-fill ph-clock text-lg" style="color: var(--accent-primary);"></i>
+            <span id="modalTalkDatetime" class="font-medium">時間</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="ph-fill ph-map-pin text-lg text-rose-500"></i>
+            <span id="modalTalkLocation" class="font-medium">地點</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">通告內容與簡介</h4>
+          <p id="modalTalkNotice" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--text-primary);">內容說明...</p>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button onclick="closeModal('talkDetailModal')" class="flex-1 py-3 rounded-2xl font-bold text-sm border btn-press" style="border-color: var(--border-color); color: var(--text-secondary);">關閉</button>
+          <button id="modalTalkActionBtn" class="flex-[2] py-3 rounded-2xl font-bold text-sm text-white shadow-md btn-press" style="background-color: var(--accent-primary);">立即登記參加</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 可兌換獎勵預覽抽屜 (Rewards Preview Drawer) -->
+    <div id="rewardsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'rewardsModal')">
+      <div class="modal-sheet space-y-4">
+        <div class="w-12 h-1.5 rounded-full mx-auto opacity-30" style="background-color: var(--text-muted);"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold">獎品兌換目錄</h3>
+            <p class="text-xs" style="color: var(--text-secondary);">憑個人專屬 QR Code 至校務處或活動攤位兌換</p>
+          </div>
+          <button onclick="closeModal('rewardsModal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-card-subtle);">
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+        <div id="rewardsListContainer" class="space-y-3 pb-2">
+          <!-- 動態渲染獎品清單 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 設定界面抽屜 (Settings Drawer) -->
+    <div id="settingsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'settingsModal')">
+      <div class="modal-sheet space-y-5">
+        <div class="w-12 h-1.5 rounded-full mx-auto opacity-30" style="background-color: var(--text-muted);"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold">系統與個人設定</h3>
+          <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-card-subtle);">
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+
+        <!-- 外觀主題切換 -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">界面外觀主題</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setTheme('light')" id="theme-btn-light" class="py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 btn-press">
+              <i class="ph-fill ph-sun text-lg text-amber-500"></i> 淺色模式
+            </button>
+            <button type="button" onclick="setTheme('dark')" id="theme-btn-dark" class="py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 btn-press">
+              <i class="ph-fill ph-moon text-lg text-indigo-400"></i> 深色模式
+            </button>
+            <button type="button" onclick="setTheme('warm')" id="theme-btn-warm" class="py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 btn-press">
+              <i class="ph-fill ph-leaf text-lg text-teal-600"></i> 柔和護眼
+            </button>
+          </div>
+        </div>
+
+        <!-- 字體大小切換 -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">閱讀字體大小</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setFontSize('small')" id="font-btn-small" class="py-2 rounded-xl border text-xs font-bold btn-press">小 (標準緊湊)</button>
+            <button type="button" onclick="setFontSize('medium')" id="font-btn-medium" class="py-2 rounded-xl border text-sm font-bold btn-press">中 (預設)</button>
+            <button type="button" onclick="setFontSize('large')" id="font-btn-large" class="py-2 rounded-xl border text-base font-bold btn-press">大 (長輩友善)</button>
+          </div>
+        </div>
+
+        <!-- 講座通知開關 -->
+        <div class="flex items-center justify-between p-3.5 rounded-2xl" style="background-color: var(--bg-card-subtle);">
+          <div>
+            <div class="font-bold text-sm">接收新講座與活動通知</div>
+            <div class="text-xs" style="color: var(--text-secondary);">開啟後可即時掌握最新家長講座資訊</div>
+          </div>
+          <div id="notifyToggleSwitch" onclick="toggleNotificationSetting()" class="toggle-switch active">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+
+        <!-- 更改密碼表單 -->
+        <div class="pt-2 border-t space-y-3" style="border-color: var(--border-color);">
+          <label class="block text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">更改登入密碼</label>
+          <form onsubmit="handleChangePassword(event)" class="space-y-2.5">
+            <input type="password" id="oldPasswordInput" class="input-field" placeholder="請輸入目前舊密碼" required />
+            <input type="password" id="newPasswordInput" class="input-field" placeholder="請輸入新密碼（至少 4 碼）" minlength="4" required />
+            <input type="password" id="confirmPasswordInput" class="input-field" placeholder="再次確認新密碼" minlength="4" required />
+            <button type="submit" class="w-full py-3 rounded-xl text-white font-bold text-sm btn-press" style="background-color: var(--accent-primary);">更新密碼</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 忘記密碼 / 用戶名稱對話框 (Recovery Dialog) -->
+    <div id="recoveryModal" class="modal-backdrop center-dialog" onclick="closeModalOnBackdrop(event, 'recoveryModal')">
+      <div class="modal-sheet space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="recoveryTitle" class="text-lg font-bold">忘記密碼申請</h3>
+          <button onclick="closeModal('recoveryModal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-card-subtle);">
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+        <p id="recoveryDesc" class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+          請輸入您在學校登記的聯絡電郵或家長姓名，系統將記錄您的查詢並通知學校行政人員協助重設。
+        </p>
+        <form onsubmit="handleRecoverySubmit(event)" class="space-y-3">
+          <input type="hidden" id="recoveryType" value="password" />
+          <input type="text" id="recoveryContactInput" class="input-field" placeholder="請輸入註冊電郵或聯絡電話" required />
+          <input type="text" id="recoveryNoteInput" class="input-field" placeholder="學生班別及姓名（選填，加快核對）" />
+          <button type="submit" class="w-full py-3 rounded-xl text-white font-bold text-sm btn-press" style="background-color: var(--accent-primary);">送出查詢申請</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 5. 連接 Google Apps Script 後端設定視窗 -->
+    <div id="apiConfigModal" class="modal-backdrop center-dialog" onclick="closeModalOnBackdrop(event, 'apiConfigModal')">
+      <div class="modal-sheet space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold">連接 Google Sheets 後端</h3>
+          <button onclick="closeModal('apiConfigModal')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-card-subtle);">
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+          請貼上您部署好的 Google Apps Script 網路應用程式網址（結尾為 <code>/exec</code>）。若留空則維持「離線展示模式」。
+        </p>
+        <div class="space-y-3">
+          <input type="url" id="gasUrlInput" class="input-field text-xs" placeholder="https://script.google.com/macros/s/xxxxx/exec" />
+          <div class="flex gap-2">
+            <button type="button" onclick="resetDemoData()" class="flex-1 py-2.5 rounded-xl border text-xs font-bold btn-press" style="border-color: var(--border-color);">重置 Demo 資料</button>
+            <button type="button" onclick="saveGasUrl()" class="flex-[2] py-2.5 rounded-xl text-white text-xs font-bold btn-press" style="background-color: var(--accent-primary);">儲存並連線</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       JavaScript 核心邏輯 (狀態管理、API 通訊、Demo Fallback、動畫與 QR)
+       ========================================================================== -->
+  <script>
+    /**
+     * 全域設定與狀態管理
+     * 提示：部署後可直接將預設的 Google Apps Script Web App URL 填入 DEFAULT_GAS_URL
+     */
+    const DEFAULT_GAS_URL = ""; // 例如: "https://script.google.com/macros/s/AKfycb.../exec"
+
+    const AppState = {
+      gasUrl: localStorage.getItem("parent_stamp_gas_url") || DEFAULT_GAS_URL,
+      currentUser: null, // { userId, username, name, email, stamps, notifyEnabled, theme, fontSize, role }
+      talks: [],
+      registrations: [],
+      rewards: [],
+      usersList: [], // 管理員模式使用
+      currentTalkFilter: "all",
+      html5QrCode: null,
+      isScannerRunning: false
+    };
+
+    // ==========================================================================
+    // 1. 離線展示示範資料庫 (Demo Fallback Store)
+    // ==========================================================================
+    const INITIAL_DEMO_DB = {
+      users: [
+        { userId: "P1001", username: "parent01", password: "123456", name: "陳大文家長", email: "chan.tai@example.com", stamps: 4, notifyEnabled: true, theme: "light", fontSize: "medium", role: "parent" },
+        { userId: "P1002", username: "parent02", password: "123456", name: "李美玲家長", email: "lee.mei@example.com", stamps: 7, notifyEnabled: true, theme: "light", fontSize: "medium", role: "parent" },
+        { userId: "ADMIN", username: "admin", password: "admin01", name: "學校行政管理員", email: "admin@school.edu.hk", stamps: 0, notifyEnabled: true, theme: "light", fontSize: "medium", role: "admin" }
+      ],
+      talks: [
+        {
+          talkId: "T001",
+          title: "正向心理學：如何建立孩子的抗逆力",
+          notice: "親愛的家長：\n誠邀您出席本年度第一場家長專題講座。由資深教育心理學家主講，分享如何在日常生活中培養孩子面對挫折的勇氣與自信心。\n\n• 對象：全校家長\n• 備註：完整出席可獲電子印花 1 個。",
+          datetime: "2026-12-15 14:30 - 16:00",
+          location: "學校一樓大禮堂",
+          stampReward: 1,
+          status: "open"
+        },
+        {
+          talkId: "T002",
+          title: "AI 時代的親子數位素養與網絡安全",
+          notice: "隨著人工智能普及，家長該如何引導子女善用科技並預防網絡沉迷？講座將提供實用的家庭電子產品約章範本及溝通技巧。",
+          datetime: "2026-12-22 10:00 - 11:30",
+          location: "三樓多媒體演講廳",
+          stampReward: 1,
+          status: "open"
+        },
+        {
+          talkId: "T003",
+          title: "高效親子閱讀工作坊（低年級專場）",
+          notice: "透過繪本共讀示範，讓家長掌握提問技巧，激發孩子的想像力與語言表達能力。",
+          datetime: "2027-01-10 14:00 - 15:30",
+          location: "圖書館閱讀角",
+          stampReward: 1,
+          status: "open"
+        },
+        {
+          talkId: "T004",
+          title: "開學適應與情緒管理家長茶聚",
+          notice: "回顧開學首月孩子的學習適應情況，由社工帶領家長互相交流育兒心得。",
+          datetime: "2026-11-05 14:30 - 16:00",
+          location: "二樓學生活動室",
+          stampReward: 1,
+          status: "closed"
+        }
+      ],
+      registrations: [
+        { regId: "R001", userId: "P1001", talkId: "T001", registeredAt: "2026-12-01 09:30", attended: false, stampAwarded: false },
+        { regId: "R002", userId: "P1001", talkId: "T004", registeredAt: "2026-10-28 11:15", attended: true, stampAwarded: true },
+        { regId: "R003", userId: "P1002", talkId: "T001", registeredAt: "2026-12-02 14:20", attended: false, stampAwarded: false }
+      ],
+      rewards: [
+        { rewardId: "RW01", title: "精美校園紀念文件夾套裝", description: "內含 A4 雙層資料夾及環保原子筆", stampCost: 2, stock: 50 },
+        { rewardId: "RW02", title: "$30 連鎖書店圖書禮券", description: "適用於各大指定門市購買兒童讀物", stampCost: 3, stock: 30 },
+        { rewardId: "RW03", title: "親子益智桌上遊戲盒", description: "適合全家同樂的邏輯思維桌遊", stampCost: 5, stock: 15 },
+        { rewardId: "RW04", title: "$10 超市購物禮券", description: "家校合作會特別贊助大獎", stampCost: 8, stock: 10 }
+      ],
+      redemptions: [],
+      supportRequests: []
+    };
+
+    function getDemoDB() {
+      const saved = localStorage.getItem("parent_stamp_demo_db");
+      if (!saved) {
+        localStorage.setItem("parent_stamp_demo_db", JSON.stringify(INITIAL_DEMO_DB));
+        return JSON.parse(JSON.stringify(INITIAL_DEMO_DB));
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveDemoDB(db) {
+      localStorage.setItem("parent_stamp_demo_db", JSON.stringify(db));
+    }
+
+    function resetDemoData() {
+      localStorage.setItem("parent_stamp_demo_db", JSON.stringify(INITIAL_DEMO_DB));
+      showToast("已重置離線展示資料！", "success");
+      closeModal("apiConfigModal");
+      if (AppState.currentUser) {
+        refreshAllData(true);
+      }
+    }
+
+    // ==========================================================================
+    // 2. 統一後端 API 呼叫封裝 (支援真實 Google Apps Script 與 Demo Fallback)
+    // ==========================================================================
+    async function apiRequest(action, payload = {}) {
+      // 若尚未設定真實 GAS URL，使用本地 Demo 模擬後端回應
+      if (!AppState.gasUrl || AppState.gasUrl.trim() === "") {
+        await new Promise(r => setTimeout(r, 280)); // 模擬網路延遲讓骨架屏與按鈕動畫自然呈現
+        return handleDemoApi(action, payload);
+      }
+
+      // 真實呼叫 Google Apps Script (使用 text/plain 避免 CORS Preflight OPTIONS 錯誤)
+      try {
+        const response = await fetch(AppState.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...payload })
+        });
+        const data = await response.json();
+        return data;
+      } catch (err) {
+        console.error("GAS API Error:", err);
+        throw new Error("無法連線至 Google 試算表後端，請檢查網路或網址設定。");
+      }
+    }
+
+    // 離線 Demo 邏輯處理器 (完全鏡像 Code.gs 的行為)
+    function handleDemoApi(action, payload) {
+      const db = getDemoDB();
+
+      switch (action) {
+        case "login": {
+          const { username, password } = payload;
+          if (username === "admin" && password === "admin01") {
+            const adminUser = db.users.find(u => u.username === "admin") || {
+              userId: "ADMIN", username: "admin", name: "學校行政管理員", role: "admin"
+            };
+            return { success: true, user: { ...adminUser, role: "admin" } };
+          }
+          const user = db.users.find(u => u.username === username && String(u.password) === String(password));
+          if (!user) return { success: false, message: "用戶名稱或密碼不正確" };
+          const { password: _, ...safeUser } = user;
+          return { success: true, user: { ...safeUser, role: user.role || "parent" } };
+        }
+
+        case "getBootstrapData": {
+          const { userId, role } = payload;
+          if (role === "admin") {
+            return {
+              success: true,
+              talks: db.talks,
+              registrations: db.registrations,
+              rewards: db.rewards,
+              users: db.users.filter(u => u.role !== "admin").map(({ password, ...u }) => u)
+            };
+          }
+          const freshUser = db.users.find(u => u.userId === userId);
+          const { password: _, ...safeUser } = freshUser;
+          return {
+            success: true,
+            user: safeUser,
+            talks: db.talks,
+            registrations: db.registrations.filter(r => r.userId === userId),
+            rewards: db.rewards
+          };
+        }
+
+        case "registerTalk": {
+          const { userId, talkId } = payload;
+          const exists = db.registrations.find(r => r.userId === userId && r.talkId === talkId);
+          if (exists) return { success: false, message: "您已經登記過此講座" };
+          const newReg = {
+            regId: "R" + Date.now().toString().slice(-4),
+            userId,
+            talkId,
+            registeredAt: new Date().toLocaleString("zh-HK", { hour12: false }),
+            attended: false,
+            stampAwarded: false
+          };
+          db.registrations.push(newReg);
+          saveDemoDB(db);
+          return { success: true, registration: newReg, message: "講座登記成功！" };
+        }
+
+        case "cancelRegistration": {
+          const { userId, talkId } = payload;
+          const idx = db.registrations.findIndex(r => r.userId === userId && r.talkId === talkId);
+          if (idx === -1) return { success: false, message: "找不到登記紀錄" };
+          if (db.registrations[idx].attended) return { success: false, message: "已出席的講座無法取消登記" };
+          db.registrations.splice(idx, 1);
+          saveDemoDB(db);
+          return { success: true, message: "已取消講座登記" };
+        }
+
+        case "updateSettings": {
+          const { userId, theme, fontSize, notifyEnabled } = payload;
+          const user = db.users.find(u => u.userId === userId);
+          if (user) {
+            if (theme !== undefined) user.theme = theme;
+            if (fontSize !== undefined) user.fontSize = fontSize;
+            if (notifyEnabled !== undefined) user.notifyEnabled = notifyEnabled;
+            saveDemoDB(db);
+          }
+          return { success: true, message: "設定已儲存" };
+        }
+
+        case "changePassword": {
+          const { userId, oldPassword, newPassword } = payload;
+          const user = db.users.find(u => u.userId === userId);
+          if (!user || String(user.password) !== String(oldPassword)) {
+            return { success: false, message: "舊密碼不正確，請重新輸入" };
+          }
+          user.password = newPassword;
+          saveDemoDB(db);
+          return { success: true, message: "密碼已成功更新！" };
+        }
+
+        case "recoveryRequest": {
+          db.supportRequests.push({
+            reqId: "REQ" + Date.now().toString().slice(-4),
+            type: payload.type,
+            contact: payload.contact,
+            note: payload.note,
+            createdAt: new Date().toISOString()
+          });
+          saveDemoDB(db);
+          return { success: true, message: "已收到您的申請，學校職員將盡快透過電郵或電話與您聯絡。" };
+        }
+
+        case "adminLookupParent": {
+          const q = (payload.query || "").trim().toUpperCase();
+          const user = db.users.find(u => u.role !== "admin" && (u.userId.toUpperCase() === q || u.username.toUpperCase() === q));
+          if (!user) return { success: false, message: "找不到符合的家長 ID 或用戶名稱" };
+          const { password: _, ...safeUser } = user;
+          return { success: true, parent: safeUser };
+        }
+
+        case "adminRedeemReward": {
+          const { userId, rewardTitle, stampsDeducted } = payload;
+          const user = db.users.find(u => u.userId === userId);
+          if (!user) return { success: false, message: "找不到該家長資料" };
+          const cost = Number(stampsDeducted);
+          if (user.stamps < cost) {
+            return { success: false, message: `印花不足！該家長目前只有 ${user.stamps} 個印花` };
+          }
+          user.stamps -= cost;
+          db.redemptions.push({
+            redemptionId: "RD" + Date.now().toString().slice(-4),
+            userId,
+            rewardTitle,
+            stampsDeducted: cost,
+            redeemedAt: new Date().toLocaleString("zh-HK", { hour12: false }),
+            operator: "admin"
+          });
+          saveDemoDB(db);
+          return { success: true, remainingStamps: user.stamps, message: `兌換成功！已扣除 ${cost} 個印花` };
+        }
+
+        case "adminMarkAttendance": {
+          const { regId } = payload;
+          const reg = db.registrations.find(r => r.regId === regId);
+          if (!reg) return { success: false, message: "找不到報名紀錄" };
+          if (reg.stampAwarded) return { success: false, message: "此紀錄已發放過印花，請勿重複操作" };
+          const user = db.users.find(u => u.userId === reg.userId);
+          const talk = db.talks.find(t => t.talkId === reg.talkId);
+          const reward = talk ? Number(talk.stampReward || 1) : 1;
+          reg.attended = true;
+          reg.stampAwarded = true;
+          if (user) user.stamps = Number(user.stamps || 0) + reward;
+          saveDemoDB(db);
+          return { success: true, message: `已確認出席並發放 ${reward} 個印花！` };
+        }
+
+        case "adminAddTalk": {
+          const newTalk = {
+            talkId: "T" + Date.now().toString().slice(-4),
+            title: payload.title,
+            notice: payload.notice,
+            datetime: payload.datetime,
+            location: payload.location,
+            stampReward: 1,
+            status: "open"
+          };
+          db.talks.unshift(newTalk);
+          saveDemoDB(db);
+          return { success: true, talk: newTalk, message: "新講座已成功發布！" };
+        }
+
+        case "adminAddReward": {
+          const newReward = {
+            rewardId: "RW" + Date.now().toString().slice(-4),
+            title: payload.title,
+            description: payload.description,
+            stampCost: Number(payload.stampCost),
+            stock: Number(payload.stock)
+          };
+          db.rewards.push(newReward);
+          saveDemoDB(db);
+          return { success: true, reward: newReward, message: "新獎品已新增至目錄！" };
+        }
+
+        default:
+          return { success: false, message: "未知的操作指令" };
+      }
+    }
+
+    // ==========================================================================
+    // 3. 初始化與主題 / 字體控制
+    // ==========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      updateModeBanner();
+      const savedTheme = localStorage.getItem("app_theme") || "light";
+      const savedFont = localStorage.getItem("app_font") || "medium";
+      setTheme(savedTheme, false);
+      setFontSize(savedFont, false);
+
+      // 檢查是否有已登入 Session
+      const savedSession = localStorage.getItem("parent_stamp_session");
+      if (savedSession) {
+        try {
+          AppState.currentUser = JSON.parse(savedSession);
+          enterAppAfterLogin(AppState.currentUser);
+        } catch (e) {
+          localStorage.removeItem("parent_stamp_session");
+        }
+      }
+    });
+
+    function updateModeBanner() {
+      const bannerText = document.getElementById("modeBannerText");
+      if (AppState.gasUrl && AppState.gasUrl.trim() !== "") {
+        bannerText.textContent = "已連接 Google Sheets 雲端資料庫";
+      } else {
+        bannerText.textContent = "離線展示模式 (Demo Data)";
+      }
+    }
+
+    function openApiConfigModal() {
+      document.getElementById("gasUrlInput").value = AppState.gasUrl;
+      openModal("apiConfigModal");
+    }
+
+    function saveGasUrl() {
+      const url = document.getElementById("gasUrlInput").value.trim();
+      AppState.gasUrl = url;
+      localStorage.setItem("parent_stamp_gas_url", url);
+      updateModeBanner();
+      closeModal("apiConfigModal");
+      showToast(url ? "已儲存 Google Apps Script 網址！" : "已切換回離線展示模式", "success");
+      if (AppState.currentUser) refreshAllData(true);
+    }
+
+    function setTheme(theme, syncBackend = true) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("app_theme", theme);
+
+      // 更新設定頁按鈕外觀
+      ["light", "dark", "warm"].forEach(t => {
+        const btn = document.getElementById(`theme-btn-${t}`);
+        if (btn) {
+          btn.style.borderColor = t === theme ? "var(--accent-primary)" : "var(--border-color)";
+          btn.style.backgroundColor = t === theme ? "var(--accent-soft)" : "var(--bg-card)";
+        }
+      });
+
+      const icon = document.getElementById("themeIcon");
+      if (icon) {
+        icon.className = theme === "dark" ? "ph-fill ph-sun text-lg text-amber-400" : "ph-fill ph-moon-stars text-lg";
+      }
+
+      if (syncBackend && AppState.currentUser && AppState.currentUser.role === "parent") {
+        apiRequest("updateSettings", { userId: AppState.currentUser.userId, theme }).catch(() => {});
+      }
+    }
+
+    function cycleTheme() {
+      const order = ["light", "dark", "warm"];
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      setTheme(next, true);
+      const names = { light: "淺色模式", dark: "深色模式", warm: "柔和護眼模式" };
+      showToast(`已切換至${names[next]}`, "info");
+    }
+
+    function setFontSize(size, syncBackend = true) {
+      document.documentElement.setAttribute("data-font", size);
+      localStorage.setItem("app_font", size);
+
+      ["small", "medium", "large"].forEach(s => {
+        const btn = document.getElementById(`font-btn-${s}`);
+        if (btn) {
+          btn.style.borderColor = s === size ? "var(--accent-primary)" : "var(--border-color)";
+          btn.style.backgroundColor = s === size ? "var(--accent-soft)" : "var(--bg-card)";
+        }
+      });
+
+      if (syncBackend && AppState.currentUser && AppState.currentUser.role === "parent") {
+        apiRequest("updateSettings", { userId: AppState.currentUser.userId, fontSize: size }).catch(() => {});
+      }
+    }
+
+    // ==========================================================================
+    // 4. 登入、登出與帳號找回邏輯
+    // ==========================================================================
+    function fillDemoAccount(u, p) {
+      document.getElementById("loginUsername").value = u;
+      document.getElementById("loginPassword").value = p;
+      showToast(`已填入 ${u} 測試帳號`, "info");
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.className = "ph ph-eye-slash";
+      } else {
+        input.type = "password";
+        icon.className = "ph ph-eye";
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const btn = document.getElementById("loginSubmitBtn");
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-xl"></i> <span>驗證中...</span>`;
+
+      try {
+        const res = await apiRequest("login", { username, password });
+        if (!res.success) {
+          showToast(res.message || "登入失敗", "error");
+          return;
+        }
+        AppState.currentUser = res.user;
+        localStorage.setItem("parent_stamp_session", JSON.stringify(res.user));
+        showToast(`歡迎回來，${res.user.name}！`, "success");
+        enterAppAfterLogin(res.user);
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>登入系統</span><i class="ph-bold ph-arrow-right"></i>`;
+      }
+    }
+
+    async function enterAppAfterLogin(user) {
+      document.getElementById("loginView").classList.add("hidden");
+
+      if (user.role === "admin" || user.username === "admin") {
+        document.getElementById("parentMainContainer").classList.add("hidden");
+        document.getElementById("adminMainContainer").classList.remove("hidden");
+        await refreshAllData(false);
+      } else {
+        document.getElementById("adminMainContainer").classList.add("hidden");
+        document.getElementById("parentMainContainer").classList.remove("hidden");
+        if (user.theme) setTheme(user.theme, false);
+        if (user.fontSize) setFontSize(user.fontSize, false);
+        renderParentHeaderAndProfile();
+        await refreshAllData(false);
+      }
+    }
+
+    function handleLogout() {
+      stopQrScanner();
+      AppState.currentUser = null;
+      localStorage.removeItem("parent_stamp_session");
+      document.getElementById("parentMainContainer").classList.add("hidden");
+      document.getElementById("adminMainContainer").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+      showToast("已安全登出系統", "info");
+    }
+
+    function openRecoveryModal(type) {
+      document.getElementById("recoveryType").value = type;
+      document.getElementById("recoveryTitle").textContent = type === "password" ? "忘記密碼申請" : "忘記用戶名稱查詢";
+      document.getElementById("recoveryDesc").textContent = type === "password"
+        ? "請輸入您在學校登記的聯絡電郵或電話，系統將通知學校行政人員為您重設密碼。"
+        : "請輸入您的註冊電郵或聯絡電話，學校職員核對後將發送您的用戶名稱給您。";
+      openModal("recoveryModal");
+    }
+
+    async function handleRecoverySubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById("recoveryType").value;
+      const contact = document.getElementById("recoveryContactInput").value.trim();
+      const note = document.getElementById("recoveryNoteInput").value.trim();
+
+      try {
+        const res = await apiRequest("recoveryRequest", { type, contact, note });
+        if (res.success) {
+          showToast(res.message, "success");
+          closeModal("recoveryModal");
+          e.target.reset();
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    // ==========================================================================
+    // 5. 資料同步與一般家長介面渲染
+    // ==========================================================================
+    async function refreshAllData(showFeedback = false) {
+      if (!AppState.currentUser) return;
+      const refreshIcon = document.getElementById("refreshIcon");
+      if (refreshIcon) refreshIcon.classList.add("animate-spin");
+
+      // 顯示骨架屏
+      if (AppState.currentUser.role !== "admin") {
+        renderSkeletons();
+      }
+
+      try {
+        const res = await apiRequest("getBootstrapData", {
+          userId: AppState.currentUser.userId,
+          role: AppState.currentUser.role
+        });
+
+        if (res.success) {
+          AppState.talks = res.talks || [];
+          AppState.registrations = res.registrations || [];
+          AppState.rewards = res.rewards || [];
+
+          if (AppState.currentUser.role === "admin") {
+            AppState.usersList = res.users || [];
+            populateAdminSelectors();
+          } else {
+            if (res.user) {
+              const oldStamps = AppState.currentUser.stamps;
+              AppState.currentUser = { ...AppState.currentUser, ...res.user };
+              localStorage.setItem("parent_stamp_session", JSON.stringify(AppState.currentUser));
+              renderParentHeaderAndProfile(oldStamps !== AppState.currentUser.stamps);
+            }
+            renderHomeView();
+            renderTalksView();
+          }
+          if (showFeedback) showToast("資料已同步更新", "success");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove("animate-spin");
+      }
+    }
+
+    function renderSkeletons() {
+      const skeletonHtml = `
+        <div class="card-surface p-4 space-y-2.5">
+          <div class="skeleton h-4 w-24"></div>
+          <div class="skeleton h-5 w-3/4"></div>
+          <div class="skeleton h-3 w-1/2"></div>
+        </div>
+      `.repeat(2);
+      document.getElementById("homeRegisteredList").innerHTML = skeletonHtml;
+      document.getElementById("talksListContainer").innerHTML = skeletonHtml;
+    }
+
+    function renderParentHeaderAndProfile(animateStamp = false) {
+      const u = AppState.currentUser;
+      if (!u) return;
+
+      document.getElementById("headerParentName").textContent = u.name;
+      document.getElementById("profileName").textContent = u.name;
+      document.getElementById("profileAvatar").textContent = u.name.charAt(0);
+      document.getElementById("profileMeta").textContent = `家長編號: ${u.userId} · 帳號: ${u.username}`;
+
+      const stamps = Number(u.stamps || 0);
+      const homeCountEl = document.getElementById("homeStampCount");
+      const profileCountEl = document.getElementById("profileStampCount");
+      homeCountEl.textContent = stamps;
+      profileCountEl.textContent = stamps;
+
+      if (animateStamp) {
+        homeCountEl.classList.remove("stamp-animate");
+        void homeCountEl.offsetWidth;
+        homeCountEl.classList.add("stamp-animate");
+      }
+
+      // 更新 5 格集點視覺槽位
+      const mod = stamps % 5;
+      const filledCount = (stamps > 0 && mod === 0) ? 5 : mod;
+      document.getElementById("stampProgressText").textContent = `${filledCount} / 5 印花`;
+      const slotsEl = document.getElementById("stampVisualSlots");
+      slotsEl.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const isFilled = i <= filledCount;
+        slotsEl.innerHTML += `
+          <div class="h-10 rounded-xl flex items-center justify-center transition-all ${isFilled ? 'bg-amber-400 text-blue-950 shadow-sm scale-100' : 'bg-white/15 text-white/40'}">
+            <i class="${isFilled ? 'ph-fill ph-seal-check text-xl' : 'ph ph-seal text-lg'}"></i>
+          </div>
+        `;
+      }
+
+      // 產生個人專屬 QR Code
+      const qrContainer = document.getElementById("parentQrCode");
+      qrContainer.innerHTML = "";
+      const qrPayload = JSON.stringify({
+        type: "PARENT_STAMP_ID",
+        userId: u.userId,
+        name: u.name
+      });
+      new QRCode(qrContainer, {
+        text: u.userId, // 直接編碼家長 ID 方便學校任何掃碼槍或鏡頭秒速讀取
+        width: 168,
+        height: 168,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      // 更新通知開關狀態
+      const toggle = document.getElementById("notifyToggleSwitch");
+      if (u.notifyEnabled !== false) {
+        toggle.classList.add("active");
+      } else {
+        toggle.classList.remove("active");
+      }
+    }
+
+    function switchParentTab(tabName) {
+      ["home", "talks", "profile"].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        const icon = nav.querySelector("i");
+        const label = nav.querySelector("span");
+
+        if (t === tabName) {
+          view.classList.add("active");
+          nav.style.color = "var(--accent-primary)";
+          icon.className = icon.className.replace("ph ", "ph-fill ");
+          label.classList.replace("font-medium", "font-bold");
+        } else {
+          view.classList.remove("active");
+          nav.style.color = "var(--text-muted)";
+          icon.className = icon.className.replace("ph-fill ", "ph ");
+          label.classList.replace("font-bold", "font-medium");
+        }
+      });
+    }
+
+    // 渲染主頁：已登記講座
+    function renderHomeView() {
+      const container = document.getElementById("homeRegisteredList");
+      const myRegs = AppState.registrations;
+      document.getElementById("homeRegisteredCount").textContent = `${myRegs.length} 場`;
+
+      if (myRegs.length === 0) {
+        container.innerHTML = `
+          <div class="card-surface p-6 text-center space-y-2">
+            <i class="ph ph-calendar-blank text-4xl mx-auto" style="color: var(--text-muted);"></i>
+            <p class="text-sm font-medium" style="color: var(--text-secondary);">您尚未登記任何家長講座</p>
+            <button onclick="switchParentTab('talks')" class="mt-1 px-4 py-2 rounded-xl text-xs font-bold text-white btn-press" style="background-color: var(--accent-primary);">立即瀏覽講座</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = myRegs.map((reg, index) => {
+        const talk = AppState.talks.find(t => t.talkId === reg.talkId);
+        if (!talk) return "";
+        const statusBadge = reg.stampAwarded
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600">已出席 · 已獲 +${talk.stampReward || 1} 印花</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color: var(--accent-soft); color: var(--accent-text);">已登記 · 待出席</span>`;
+
+        return `
+          <div onclick="openTalkDetail('${talk.talkId}')" class="card-surface p-4 card-interactive cursor-pointer stagger-item" style="animation-delay: ${index * 60}ms;">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              ${statusBadge}
+              <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">
+                <i class="ph-fill ph-seal-check"></i> +${talk.stampReward || 1}
+              </span>
+            </div>
+            <h4 class="font-bold text-base mb-1.5 line-clamp-1">${talk.title}</h4>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs" style="color: var(--text-secondary);">
+              <span class="flex items-center gap-1"><i class="ph ph-clock"></i> ${talk.datetime}</span>
+              <span class="flex items-center gap-1"><i class="ph ph-map-pin"></i> ${talk.location}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 渲染講座分頁
+    function filterTalks(filter) {
+      AppState.currentTalkFilter = filter;
+      ["all", "unregistered", "registered"].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.style.backgroundColor = "var(--accent-primary)";
+          btn.style.color = "#ffffff";
+        } else {
+          btn.style.backgroundColor = "transparent";
+          btn.style.color = "var(--text-secondary)";
+        }
+      });
+      renderTalksView();
+    }
+
+    function renderTalksView() {
+      const container = document.getElementById("talksListContainer");
+      const registeredIds = new Set(AppState.registrations.map(r => r.talkId));
+
+      const filtered = AppState.talks.filter(talk => {
+        const isReg = registeredIds.has(talk.talkId);
+        if (AppState.currentTalkFilter === "registered") return isReg;
+        if (AppState.currentTalkFilter === "unregistered") return !isReg && talk.status === "open";
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card-surface p-8 text-center">
+            <p class="text-sm" style="color: var(--text-secondary);">此分類目前沒有相關講座</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((talk, index) => {
+        const reg = AppState.registrations.find(r => r.talkId === talk.talkId);
+        let badgeHtml = "";
+        if (reg) {
+          badgeHtml = reg.stampAwarded
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600">已出席獲印</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background-color: var(--accent-soft); color: var(--accent-text);">目前已登記</span>`;
+        } else if (talk.status === "closed") {
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-500">已結束 / 截止</span>`;
+        } else {
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600">未登記 · 開放報名</span>`;
+        }
+
+        return `
+          <div onclick="openTalkDetail('${talk.talkId}')" class="card-surface p-4 card-interactive cursor-pointer stagger-item" style="animation-delay: ${index * 60}ms;">
+            <div class="flex items-center justify-between mb-2">
+              ${badgeHtml}
+              <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-600">+${talk.stampReward || 1} 印花</span>
+            </div>
+            <h4 class="font-bold text-base mb-1.5">${talk.title}</h4>
+            <p class="text-xs line-clamp-2 mb-3 leading-relaxed" style="color: var(--text-secondary);">${talk.notice}</p>
+            <div class="pt-2.5 border-t flex items-center justify-between text-xs" style="border-color: var(--border-color); color: var(--text-secondary);">
+              <span class="flex items-center gap-1"><i class="ph-fill ph-calendar-blank" style="color: var(--accent-primary);"></i> ${talk.datetime}</span>
+              <span class="font-bold flex items-center gap-0.5" style="color: var(--accent-primary);">詳情 <i class="ph-bold ph-caret-right"></i></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 講座詳情抽屜與報名 / 取消操作
+    function openTalkDetail(talkId) {
+      const talk = AppState.talks.find(t => t.talkId === talkId);
+      if (!talk) return;
+
+      const reg = AppState.registrations.find(r => r.talkId === talkId);
+      document.getElementById("modalTalkTitle").textContent = talk.title;
+      document.getElementById("modalTalkReward").textContent = talk.stampReward || 1;
+      document.getElementById("modalTalkDatetime").textContent = talk.datetime;
+      document.getElementById("modalTalkLocation").textContent = talk.location;
+      document.getElementById("modalTalkNotice").textContent = talk.notice;
+
+      const statusBadge = document.getElementById("modalTalkStatusBadge");
+      const actionBtn = document.getElementById("modalTalkActionBtn");
+
+      if (reg) {
+        if (reg.stampAwarded) {
+          statusBadge.textContent = "已完成出席並獲得印花";
+          statusBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2 bg-emerald-500/15 text-emerald-600";
+          actionBtn.textContent = "已獲得出席印花";
+          actionBtn.disabled = true;
+          actionBtn.style.backgroundColor = "#10b981";
+          actionBtn.onclick = null;
+        } else {
+          statusBadge.textContent = "您已登記參加此講座";
+          statusBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2 bg-blue-500/15 text-blue-600";
+          actionBtn.textContent = "取消登記";
+          actionBtn.disabled = false;
+          actionBtn.style.backgroundColor = "#ef4444";
+          actionBtn.onclick = () => handleCancelTalk(talk.talkId);
+        }
+      } else if (talk.status === "closed") {
+        statusBadge.textContent = "講座已結束或截止報名";
+        statusBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2 bg-slate-500/15 text-slate-500";
+        actionBtn.textContent = "已截止報名";
+        actionBtn.disabled = true;
+        actionBtn.style.backgroundColor = "#94a3b8";
+        actionBtn.onclick = null;
+      } else {
+        statusBadge.textContent = "開放家長登記中";
+        statusBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2 bg-amber-500/15 text-amber-600";
+        actionBtn.textContent = "確認登記參加";
+        actionBtn.disabled = false;
+        actionBtn.style.backgroundColor = "var(--accent-primary)";
+        actionBtn.onclick = () => handleRegisterTalk(talk.talkId);
+      }
+
+      openModal("talkDetailModal");
+    }
+
+    async function handleRegisterTalk(talkId) {
+      const btn = document.getElementById("modalTalkActionBtn");
+      btn.disabled = true;
+      btn.textContent = "處理中...";
+      try {
+        const res = await apiRequest("registerTalk", { userId: AppState.currentUser.userId, talkId });
+        if (res.success) {
+          showToast(res.message, "success");
+          closeModal("talkDetailModal");
+          await refreshAllData(false);
+        } else {
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleCancelTalk(talkId) {
+      const btn = document.getElementById("modalTalkActionBtn");
+      btn.disabled = true;
+      btn.textContent = "取消中...";
+      try {
+        const res = await apiRequest("cancelRegistration", { userId: AppState.currentUser.userId, talkId });
+        if (res.success) {
+          showToast(res.message, "info");
+          closeModal("talkDetailModal");
+          await refreshAllData(false);
+        } else {
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // 獎勵預覽抽屜
+    function openRewardsModal() {
+      const container = document.getElementById("rewardsListContainer");
+      const userStamps = AppState.currentUser ? Number(AppState.currentUser.stamps || 0) : 0;
+
+      container.innerHTML = AppState.rewards.map(rw => {
+        const canRedeem = userStamps >= Number(rw.stampCost);
+        return `
+          <div class="p-4 rounded-2xl border flex items-center justify-between gap-3" style="background-color: var(--bg-card-subtle); border-color: var(--border-color);">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm">${rw.title}</h4>
+                ${canRedeem ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-600">可兌換</span>' : ''}
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">${rw.description}</p>
+              <p class="text-[11px]" style="color: var(--text-muted);">剩餘庫存：${rw.stock} 份</p>
+            </div>
+            <div class="px-3 py-2 rounded-xl text-center shrink-0 border" style="background-color: var(--bg-card); border-color: var(--border-color);">
+              <div class="text-base font-extrabold text-amber-500">${rw.stampCost}</div>
+              <div class="text-[10px] font-bold" style="color: var(--text-secondary);">所需印花</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      openModal("rewardsModal");
+    }
+
+    // ==========================================================================
+    // 6. 設定功能 (通知開關 & 更改密碼)
+    // ==========================================================================
+    function openSettingsModal() {
+      openModal("settingsModal");
+    }
+
+    async function toggleNotificationSetting() {
+      const toggle = document.getElementById("notifyToggleSwitch");
+      const nextState = !toggle.classList.contains("active");
+      toggle.classList.toggle("active", nextState);
+
+      if (nextState && "Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+
+      AppState.currentUser.notifyEnabled = nextState;
+      localStorage.setItem("parent_stamp_session", JSON.stringify(AppState.currentUser));
+      showToast(nextState ? "已開啟講座通知提醒" : "已關閉講座通知提醒", "info");
+
+      apiRequest("updateSettings", {
+        userId: AppState.currentUser.userId,
+        notifyEnabled: nextState
+      }).catch(() => {});
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const oldPassword = document.getElementById("oldPasswordInput").value;
+      const newPassword = document.getElementById("newPasswordInput").value;
+      const confirmPassword = document.getElementById("confirmPasswordInput").value;
+
+      if (newPassword !== confirmPassword) {
+        showToast("兩次輸入的新密碼不一致！", "error");
+        return;
+      }
+
+      try {
+        const res = await apiRequest("changePassword", {
+          userId: AppState.currentUser.userId,
+          oldPassword,
+          newPassword
+        });
+        if (res.success) {
+          showToast(res.message, "success");
+          e.target.reset();
+          closeModal("settingsModal");
+        } else {
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    // ==========================================================================
+    // 7. 管理員模式功能 (QR 掃描、扣點兌換、講座發印、新增講座/獎品)
+    // ==========================================================================
+    function switchAdminTab(tab) {
+      if (tab !== "redeem") stopQrScanner();
+
+      ["redeem", "attendance", "manage"].forEach(t => {
+        const view = document.getElementById(`admin-view-${t}`);
+        const btn = document.getElementById(`admin-tab-${t}`);
+        if (t === tab) {
+          view.classList.add("active");
+          btn.style.backgroundColor = "var(--accent-primary)";
+          btn.style.color = "#ffffff";
+        } else {
+          view.classList.remove("active");
+          btn.style.backgroundColor = "transparent";
+          btn.style.color = "var(--text-secondary)";
+        }
+      });
+
+      if (tab === "attendance") renderAdminAttendanceList();
+    }
+
+    function populateAdminSelectors() {
+      // 填充獎品下拉選單
+      const rwSelect = document.getElementById("adminRewardSelect");
+      rwSelect.innerHTML = `<option value="">-- 選擇預設獎品或下方自行輸入 --</option>` +
+        AppState.rewards.map(r => `<option value="${r.rewardId}" data-title="${r.title}" data-cost="${r.stampCost}">${r.title} (${r.stampCost} 印花)</option>`).join("");
+
+      // 填充講座點名下拉選單
+      const talkSelect = document.getElementById("adminTalkSelect");
+      talkSelect.innerHTML = AppState.talks.map(t => `<option value="${t.talkId}">[${t.talkId}] ${t.title} (${t.datetime})</option>`).join("");
+    }
+
+    function onAdminRewardPresetChange() {
+      const sel = document.getElementById("adminRewardSelect");
+      const opt = sel.options[sel.selectedIndex];
+      if (opt && opt.value) {
+        document.getElementById("adminRedeemTitle").value = opt.getAttribute("data-title");
+        document.getElementById("adminRedeemCost").value = opt.getAttribute("data-cost");
+      }
+    }
+
+    // 相機 QR Code 掃描控制
+    async function toggleQrScanner() {
+      if (AppState.isScannerRunning) {
+        await stopQrScanner();
+      } else {
+        await startQrScanner();
+      }
+    }
+
+    async function startQrScanner() {
+      const wrapper = document.getElementById("qrReaderWrapper");
+      const btnText = document.getElementById("scannerBtnText");
+      wrapper.classList.remove("hidden");
+      btnText.textContent = "關閉鏡頭";
+
+      try {
+        AppState.html5QrCode = new Html5Qrcode("qr-reader");
+        AppState.isScannerRunning = true;
+        await AppState.html5QrCode.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          (decodedText) => {
+            // 掃描成功
+            let extractedId = decodedText.trim();
+            try {
+              const parsed = JSON.parse(extractedId);
+              if (parsed.userId) extractedId = parsed.userId;
+            } catch (_) {}
+
+            document.getElementById("adminSearchParentId").value = extractedId;
+            showToast(`已掃描到 QR 碼：${extractedId}`, "success");
+            stopQrScanner();
+            lookupParentById();
+          },
+          () => {} // 忽略掃描過程中的無碼幀
+        );
+      } catch (err) {
+        AppState.isScannerRunning = false;
+        wrapper.classList.add("hidden");
+        btnText.textContent = "開啟鏡頭掃描";
+        showToast("無法啟動相機（請確認 HTTPS 權限或改用下方手動輸入 ID）", "error");
+      }
+    }
+
+    async function stopQrScanner() {
+      const wrapper = document.getElementById("qrReaderWrapper");
+      const btnText = document.getElementById("scannerBtnText");
+      if (AppState.html5QrCode && AppState.isScannerRunning) {
+        try {
+          await AppState.html5QrCode.stop();
+          AppState.html5QrCode.clear();
+        } catch (e) {}
+      }
+      AppState.isScannerRunning = false;
+      wrapper.classList.add("hidden");
+      btnText.textContent = "開啟鏡頭掃描";
+    }
+
+    function quickSelectAdminParent(id) {
+      document.getElementById("adminSearchParentId").value = id;
+      lookupParentById();
+    }
+
+    async function lookupParentById() {
+      const query = document.getElementById("adminSearchParentId").value.trim();
+      if (!query) {
+        showToast("請輸入家長 ID", "error");
+        return;
+      }
+      try {
+        const res = await apiRequest("adminLookupParent", { query });
+        if (!res.success) {
+          document.getElementById("adminParentResultCard").classList.add("hidden");
+          showToast(res.message, "error");
+          return;
+        }
+        const p = res.parent;
+        document.getElementById("adminFoundId").textContent = p.userId;
+        document.getElementById("adminFoundName").textContent = p.name;
+        document.getElementById("adminFoundEmail").textContent = p.email || p.username;
+        document.getElementById("adminFoundStamps").textContent = p.stamps;
+        document.getElementById("adminParentResultCard").classList.remove("hidden");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function handleAdminRedeem(e) {
+      e.preventDefault();
+      const userId = document.getElementById("adminFoundId").textContent;
+      const rewardTitle = document.getElementById("adminRedeemTitle").value.trim();
+      const stampsDeducted = Number(document.getElementById("adminRedeemCost").value);
+
+      try {
+        const res = await apiRequest("adminRedeemReward", { userId, rewardTitle, stampsDeducted });
+        if (res.success) {
+          showToast(res.message, "success");
+          document.getElementById("adminFoundStamps").textContent = res.remainingStamps;
+          await refreshAllData(false);
+        } else {
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    // 管理員講座出席名單與發放印花
+    function renderAdminAttendanceList() {
+      const talkId = document.getElementById("adminTalkSelect").value;
+      const container = document.getElementById("adminAttendanceList");
+      const regs = AppState.registrations.filter(r => r.talkId === talkId);
+
+      if (regs.length === 0) {
+        container.innerHTML = `<div class="card-surface p-6 text-center text-xs" style="color: var(--text-secondary);">此講座目前尚無家長報名紀錄</div>`;
+        return;
+      }
+
+      container.innerHTML = regs.map(r => {
+        const parent = AppState.usersList.find(u => u.userId === r.userId) || { name: r.userId, stamps: "-" };
+        return `
+          <div class="card-surface p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm">${parent.name} <span class="text-xs font-normal opacity-70">(${r.userId})</span></div>
+              <div class="text-[11px]" style="color: var(--text-secondary);">報名時間：${r.registeredAt} · 目前印花：${parent.stamps}</div>
+            </div>
+            ${r.stampAwarded
+              ? `<span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 shrink-0">已發放 +1</span>`
+              : `<button onclick="handleAdminMarkAttendance('${r.regId}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white shrink-0 btn-press" style="background-color: var(--accent-primary);">確認出席 +1 印</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function handleAdminMarkAttendance(regId) {
+      try {
+        const res = await apiRequest("adminMarkAttendance", { regId });
+        if (res.success) {
+          showToast(res.message, "success");
+          await refreshAllData(false);
+          renderAdminAttendanceList();
+        } else {
+          showToast(res.message, "error");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function handleAdminAddTalk(e) {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("newTalkTitle").value.trim(),
+        datetime: document.getElementById("newTalkDatetime").value.trim(),
+        location: document.getElementById("newTalkLocation").value.trim(),
+        notice: document.getElementById("newTalkNotice").value.trim()
+      };
+      try {
+        const res = await apiRequest("adminAddTalk", payload);
+        if (res.success) {
+          showToast(res.message, "success");
+          e.target.reset();
+          await refreshAllData(false);
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function handleAdminAddReward(e) {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("newRewardTitle").value.trim(),
+        stampCost: document.getElementById("newRewardCost").value,
+        stock: document.getElementById("newRewardStock").value,
+        description: document.getElementById("newRewardDesc").value.trim()
+      };
+      try {
+        const res = await apiRequest("adminAddReward", payload);
+        if (res.success) {
+          showToast(res.message, "success");
+          e.target.reset();
+          await refreshAllData(false);
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    // ==========================================================================
+    // 8. 通用 Modal 與 Toast 提示工具
+    // ==========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+
+      const styles = {
+        success: "background: #10b981; color: #ffffff;",
+        error: "background: #ef4444; color: #ffffff;",
+        info: "background: #1e293b; color: #ffffff;"
+      };
+      const icons = {
+        success: "ph-fill ph-check-circle",
+        error: "ph-fill ph-warning-circle",
+        info: "ph-fill ph-info"
+      };
+
+      toast.style.cssText = `${styles[type] || styles.info} transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform: translateY(-16px); opacity: 0;`;
+      toast.className = "px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 pointer-events-auto";
+      toast.innerHTML = `<i class="${icons[type] || icons.info} text-lg shrink-0"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.style.transform = "translateY(0)";
+        toast.style.opacity = "1";
+      });
+
+      setTimeout(() => {
+        toast.style.transform = "translateY(-16px)";
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 350);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
